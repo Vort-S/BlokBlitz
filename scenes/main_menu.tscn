@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cbv7jsgvjus67"]
+
+[ext_resource type="Texture2D" uid="uid://22cf4rliwe03" path="res://assets/backgrounds/Login_Background.jpg" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=1665852733]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1967123901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=922037949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuContainer" type="VBoxContainer" parent="CenterContainer" unique_id=612470835]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/MenuContainer" unique_id=1118178584]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "BLOKBLITZ"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/MenuContainer" unique_id=1778451446]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+text = "Play Game"
+
+[node name="BackButton" type="Button" parent="CenterContainer/MenuContainer" unique_id=469708318]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+text = "Back to Login"

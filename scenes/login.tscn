@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://dgxc4y8wuq3gk"]
+
+[ext_resource type="Texture2D" uid="uid://22cf4rliwe03" path="res://assets/backgrounds/Login_Background.jpg" id="1_3n56f"]
+[ext_resource type="Theme" uid="uid://bj1say4gl48ei" path="res://themes/blokblitz_theme.tres" id="1_edd8a"]
+[ext_resource type="Script" uid="uid://dgqmtuefn8nlj" path="res://scripts/login.gd" id="1_xlo4h"]
+[ext_resource type="Texture2D" uid="uid://disush0oxeru1" path="res://assets/logos/logo.png" id="2_xlo4h"]
+[ext_resource type="FontFile" uid="uid://pajf7mq120p2" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="5_eqty5"]
+[ext_resource type="FontFile" uid="uid://bufj7vsesyfq" path="res://assets/fonts/Fredoka/Fredoka-VariableFont_wdth,wght.ttf" id="6_ma4wh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ay0uh"]
+content_margin_left = 18.0
+content_margin_top = 28.0
+content_margin_right = 18.0
+content_margin_bottom = 24.0
+bg_color = Color(0.078431375, 0.2627451, 0.28235295, 0.78039217)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3n56f"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.94509804, 0.8352941, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8862745, 0.77254903, 0.5568628, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlo4h"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.72156864, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvvwm"]
+bg_color = Color(0.59607846, 0.8039216, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 4
+border_color = Color(0.3882353, 0.5529412, 0.07450981, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_edd8a"]
+bg_color = Color(0.4745098, 0.6627451, 0.105882354, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32156864, 0.4627451, 0.06666667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hqeh"]
+bg_color = Color(0.6862745, 0.9019608, 0.21960784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 4
+border_color = Color(0.4745098, 0.64705884, 0.10980392, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqty5"]
+bg_color = Color(0.4745098, 0.6627451, 0.105882354, 1)
+border_width_bottom = 1
+border_color = Color(0.32156864, 0.4627451, 0.06666667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ma4wh"]
+bg_color = Color(0.5372549, 0.58431375, 0.54509807, 1)
+border_width_bottom = 3
+border_color = Color(0.3764706, 0.42745098, 0.38431373, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Animation" id="Animation_edd8a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.01, 0.01)]
+}
+
+[sub_resource type="Animation" id="Animation_eqty5"]
+resource_name = "logo_intro"
+length = 0.9
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.01, 0.01), Vector2(0.01, 0.01), Vector2(1.15, 1.15), Vector2(0.95, 0.95)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ma4wh"]
+_data = {
+&"RESET": SubResource("Animation_edd8a"),
+&"logo_intro": SubResource("Animation_eqty5")
+}
+
+[node name="Login" type="Control" unique_id=1666800332]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_edd8a")
+script = ExtResource("1_xlo4h")
+
+[node name="Background" type="TextureRect" parent="." unique_id=262713617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_3n56f")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Logo" type="TextureRect" parent="." unique_id=2001580356]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -138.0
+offset_top = 130.0
+offset_right = 139.0
+offset_bottom = 377.0
+scale = Vector2(0.01, 0.01)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_xlo4h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LoginPanel" type="PanelContainer" parent="." unique_id=719108154]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -538.0
+offset_right = 196.0
+offset_bottom = -40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ay0uh")
+
+[node name="LoginForm" type="VBoxContainer" parent="LoginPanel" unique_id=1003988262]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WelcomeTitle" type="Label" parent="LoginPanel/LoginForm" unique_id=1435312580]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.14117648, 0.28235295, 0.28627452, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("5_eqty5")
+theme_override_font_sizes/font_size = 30
+text = "Welcome Back!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WelcomeSubtiltle" type="Label" parent="LoginPanel/LoginForm" unique_id=1225395255]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.81960785, 0.8156863, 1)
+theme_override_fonts/font = ExtResource("6_ma4wh")
+theme_override_font_sizes/font_size = 15
+text = "Login and Grind to the highest level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UsernameInput" type="LineEdit" parent="LoginPanel/LoginForm" unique_id=2060033791]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33333334, 0.20784314, 0.11372549, 1)
+theme_override_colors/font_placeholder_color = Color(0.6784314, 0.4745098, 0.1764706, 1)
+theme_override_colors/caret_color = Color(0.33333334, 0.20784314, 0.11372549, 1)
+theme_override_colors/selection_color = Color(0.21176471, 0.48235294, 0.4745098, 1)
+theme_override_fonts/font = ExtResource("6_ma4wh")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_3n56f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xlo4h")
+placeholder_text = "Username"
+max_length = 20
+
+[node name="PasswordInput" type="LineEdit" parent="LoginPanel/LoginForm" unique_id=1541805234]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33333334, 0.20784314, 0.11372549, 1)
+theme_override_colors/font_placeholder_color = Color(0.6784314, 0.4745098, 0.1764706, 1)
+theme_override_colors/caret_color = Color(0.33333334, 0.20784314, 0.11372549, 1)
+theme_override_colors/selection_color = Color(0.21176471, 0.48235294, 0.4745098, 1)
+theme_override_fonts/font = ExtResource("6_ma4wh")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_3n56f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xlo4h")
+placeholder_text = "Password"
+virtual_keyboard_type = 6
+secret = true
+
+[node name="ForgotPasswordButton" type="Button" parent="LoginPanel/LoginForm" unique_id=463946508]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9098039, 0.6509804, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.7490196, 0.21960784, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("5_eqty5")
+theme_override_font_sizes/font_size = 14
+text = "Forgot password?"
+flat = true
+alignment = 2
+
+[node name="SignInButton" type="Button" parent="LoginPanel/LoginForm" unique_id=920854740]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.2784314, 0.0627451, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_eqty5")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_bvvwm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_edd8a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6hqeh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_eqty5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ma4wh")
+text = "Sign In"
+
+[node name="RegistrationRow" type="HBoxContainer" parent="LoginPanel/LoginForm" unique_id=129639243]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="AccountLabel" type="Label" parent="LoginPanel/LoginForm/RegistrationRow" unique_id=2005959289]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_eqty5")
+theme_override_font_sizes/font_size = 14
+text = "Don't have an account?"
+vertical_alignment = 1
+
+[node name="SignUpButton" type="Button" parent="LoginPanel/LoginForm/RegistrationRow" unique_id=155668967]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9098039, 0.6509804, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.7490196, 0.21960784, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_eqty5")
+theme_override_font_sizes/font_size = 14
+text = "Sign up Now!"
+flat = true
+alignment = 2
+
+[node name="GuestButton" type="LinkButton" parent="LoginPanel/LoginForm" unique_id=211858252]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.59607846, 0.8039216, 0.15686275, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9098039, 0.6509804, 1)
+theme_override_fonts/font = ExtResource("5_eqty5")
+text = "Play as Guest"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=930307887]
+libraries/ = SubResource("AnimationLibrary_ma4wh")
+
+[connection signal="pressed" from="LoginPanel/LoginForm/GuestButton" to="." method="_on_guest_button_pressed"]
