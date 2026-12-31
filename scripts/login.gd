@@ -23,7 +23,9 @@ func _ready() -> void:
 	print("Login animation completed")
 
 func _on_guest_button_pressed() -> void:
-	print("Guest button clicked")
+	var error := get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	if error != OK:
+		push_error("Could not open main menu: " + error_string(error))
 	
 func animate_login_panel() -> void:
 

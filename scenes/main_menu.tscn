@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbv7jsgvjus67"]
 
 [ext_resource type="Texture2D" uid="uid://22cf4rliwe03" path="res://assets/backgrounds/Login_Background.jpg" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://bpvksv47p1575" path="res://scripts/main_menu.gd" id="2_menu"]
 
 [node name="MainMenu" type="Control" unique_id=1665852733]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_menu")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1967123901]
 layout_mode = 1
@@ -48,3 +50,5 @@ text = "Play Game"
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 text = "Back to Login"
+
+[connection signal="pressed" from="CenterContainer/MenuContainer/BackButton" to="." method="_on_back_button_pressed"]
