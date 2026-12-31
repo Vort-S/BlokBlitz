@@ -27,8 +27,10 @@ func _run() -> void:
 
 func _round_trip() -> bool:
 	await create_timer(1.7).timeout
-	await _click("LoginPanel/LoginForm/GuestButton")
-	if not current_scene or current_scene.name != &"MainMenu":
+	if not await _navigate("LoginPanel/LoginForm/GuestButton", &"MainMenu"):
+		return false
+	var classic := current_scene.get_node("Content/Classic") as Button
+	if classic.position.y != 433.0 or not is_equal_approx(classic.modulate.a, 1.0):
 		return false
 
 	var overlay := current_scene.get_node("Overlay") as Control
@@ -43,11 +45,51 @@ func _round_trip() -> bool:
 			return false
 
 	await _click("Content/Settings")
-	await _click(ITEMS + "BackButton")
-	if not current_scene or current_scene.name != &"Login":
+	if not await _navigate(ITEMS + "BackButton", &"Login"):
 		return false
-	await create_timer(1.7).timeout
-	return current_scene.get_node("LoginPanel").is_visible_in_tree()
+	var panel := current_scene.get_node("LoginPanel") as Control
+	return panel.is_visible_in_tree() and is_equal_approx(panel.modulate.a, 1.0) \
+			and is_equal_approx(panel.position.y, root.size.y - 538.0)
+
+
+func _navigate(path: String, destination: StringName) -> bool:
+	var original := current_scene
+	await _click(path)
+	if current_scene != original or not original.transitioning:
+		return false
+	var moving := original.get_node("LoginPanel" if destination == &"MainMenu" else "Content/Daily") as Control
+	if moving.modulate.a <= 0.0 or moving.modulate.a >= 1.0:
+		return false
+	# A second click during the exit must not start a second navigation.
+	await _click(path)
+	# Bound both waits so a stalled scene switch fails the test.
+	for frame in 60:
+		await process_frame
+		if not current_scene:
+			push_error("Empty frame during navigation")
+			return false
+		if current_scene and current_scene.name == destination:
+			break
+	if not current_scene or current_scene.name != destination or not current_scene.transitioning:
+		return false
+	var incoming := current_scene
+	var logo := incoming.get_node("Content/LogoCrop" if destination == &"MainMenu" else "Logo") as Control
+	if logo.scale.x < 0.9:
+		return false
+	if destination == &"MainMenu":
+		await _click("Content/Settings")
+		if incoming.get_node("Overlay").visible:
+			return false
+	for frame in 60:
+		await process_frame
+		if current_scene != incoming:
+			return false
+		if not incoming.transitioning:
+			var expected_y := 130.0
+			if destination == &"MainMenu":
+				expected_y += (root.size.y - 956.0) / 2.0
+			return absf(logo.global_position.y - expected_y) < 0.5
+	return false
 
 
 func _click(path: String) -> void:

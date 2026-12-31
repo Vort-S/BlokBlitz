@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/menu_screen.gd"
 
 @onready var overlay: ColorRect = $Overlay
 @onready var heading: Label = $Overlay/Center/Card/Items/Heading
@@ -30,6 +30,21 @@ func _ready() -> void:
 	$Content/Ranks.pressed.connect(_open_overlay.bind(
 		$Content/Ranks, "Ranks", "Leaderboards are coming soon."
 	))
+
+	if previous_logo_y >= 0.0:
+		await enter_screen($Content/LogoCrop)
+
+
+func _animate_content(tween: Tween, entering: bool) -> void:
+	if overlay.visible:
+		tween.tween_property(overlay, "modulate:a", 1.0 if entering else 0.0, 0.14)
+	slide(tween, $Content/Player, entering, -20.0)
+	slide(tween, $Content/Settings, entering, -20.0)
+	# Daily and Ranks share a row and should always move together.
+	slide(tween, $Content/Classic, entering, 36.0, 0.0 if entering else 0.06)
+	slide(tween, $Content/Blitz, entering, 36.0, 0.05 if entering else 0.03)
+	for button in [$Content/Daily, $Content/Ranks]:
+		slide(tween, button, entering, 36.0, 0.10 if entering else 0.0)
 
 
 func _set_pressed(button: Button, pressed: bool) -> void:
@@ -66,6 +81,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_back_button_pressed() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes/login.tscn")
-	if error != OK:
-		push_error("Could not open login: " + error_string(error))
+	navigate("res://scenes/login.tscn", $Content/LogoCrop)
